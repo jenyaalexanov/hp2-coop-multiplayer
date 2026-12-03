@@ -534,10 +534,7 @@ function Start-GameInstance {
 
     $sys = Join-Path $GameRoot "instances\$PlayerId\System"
     $log = "Game$PlayerId.log"
-    Start-Process -FilePath (Join-Path $sys "game.exe") `
-        -WorkingDirectory $sys `
-        -ArgumentList @("-NEWWINDOW", "-NOFRONTEND", $Map, "INI=Game.ini", "USERINI=User.ini", "LOG=$log") `
-        -WindowStyle Normal
+	Start-Process -FilePath (Join-Path $sys "game.exe") -WorkingDirectory $sys -ArgumentList @($Map, "-NEWWINDOW", "-NOFRONTEND", "INI=Game.ini", "USERINI=User.ini", "LOG=$log") -WindowStyle Normal
 }
 
 function Get-IniUserFolder([string]$iniPath) {
